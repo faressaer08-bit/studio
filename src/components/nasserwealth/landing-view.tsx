@@ -60,9 +60,7 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
     };
 
     calculatePlaces();
-    // Update every second to make the countdown feel more responsive, 
-    // even though the value only changes significantly every 20 minutes (for 1 place)
-    const interval = setInterval(calculatePlaces, 1000 * 60); // Update every minute for better performance
+    const interval = setInterval(calculatePlaces, 1000 * 60); 
 
     return () => clearInterval(interval);
   }, []);
@@ -92,9 +90,8 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="bg-yellow-400 text-gray-900 font-bold text-xl py-2 px-6 rounded-full shadow-lg mb-12 flex flex-col items-center"
+        className="bg-yellow-400 text-gray-900 font-bold text-xl py-2 px-6 rounded-full shadow-lg mb-12 flex items-center justify-center h-20"
       >
-        <span>تبقى أماكن فقط للانضمام إلينا!</span>
         <div className="h-10 overflow-hidden relative w-20">
           <AnimatePresence mode="wait">
             <motion.div
@@ -103,7 +100,7 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -30, opacity: 0 }}
               transition={{ duration: 0.5, ease: 'easeInOut' }}
-              className="absolute inset-0 flex items-center justify-center text-2xl font-mono"
+              className="absolute inset-0 flex items-center justify-center text-3xl font-mono"
             >
               {placesLeft}
             </motion.div>
