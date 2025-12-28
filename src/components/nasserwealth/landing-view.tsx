@@ -3,7 +3,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, animate } from 'framer-motion';
-import { NasserusdtIcon } from './icons';
+import Image from 'next/image';
 
 // Configuration for the countdown
 const CONFIG = {
@@ -22,17 +22,17 @@ const Circle = ({ onClick, isExpanding }: { onClick: () => void; isExpanding: bo
       whileTap={{ scale: 0.95 }}
     >
       <motion.div
-        className="w-[250px] h-[250px] rounded-full bg-gradient-to-br from-primary to-blue-700 flex items-center justify-center shadow-2xl border-4 border-white"
+        className="w-[250px] h-[250px] rounded-full bg-gradient-to-br from-primary to-blue-700 flex items-center justify-center shadow-2xl border-4 border-white overflow-hidden"
         animate={{
           scale: isExpanding ? 50 : 1,
         }}
         transition={{ duration: 1, ease: "easeInOut" }}
       >
         <motion.div
-          className="text-white p-8"
+          className="text-white p-8 w-full h-full flex items-center justify-center"
           animate={{ opacity: isExpanding ? 0 : 1 }}
         >
-          
+          <Image src="https://i.postimg.cc/D4c1nGyN/photo-2025-11-28-21-43-52.jpg" alt="Nasserusdt Logo" width={200} height={200} className="object-contain" />
         </motion.div>
       </motion.div>
     </motion.div>
