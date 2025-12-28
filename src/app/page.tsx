@@ -49,7 +49,7 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-background via-white to-accent/30 relative overflow-hidden text-foreground">
+    <main className="min-h-screen bg-background relative overflow-hidden text-foreground">
       <AnimatePresence mode="wait">
         <CurrentPage />
       </AnimatePresence>
