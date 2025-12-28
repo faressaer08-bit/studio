@@ -1,0 +1,56 @@
+"use client";
+
+import { motion } from 'framer-motion';
+import { Button } from '@/components/ui/button';
+import type { Game } from '@/lib/types';
+
+export default function GameView({ onGameSelect }: { onGameSelect: (game: Game) => void }) {
+    return (
+        <motion.div
+            initial={{ opacity: 0, x: -100 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 100 }}
+            transition={{ duration: 0.5 }}
+            className="min-h-screen flex items-center justify-center px-4 py-20"
+        >
+            <div className="max-w-4xl w-full">
+                <h2 className="text-5xl font-bold text-primary text-center mb-12">اختر اللعبة</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <motion.div
+                        whileHover={{ scale: 1.05, y: -10 }}
+                        whileTap={{ scale: 0.95 }}
+                    >
+                        <Button
+                            onClick={() => onGameSelect('apples')}
+                            className="bg-white rounded-3xl p-12 shadow-2xl text-center hover:shadow-3xl transition-all border-4 border-transparent hover:border-primary h-auto w-full flex-col"
+                            variant="outline"
+                        >
+                            <div className="w-full h-48 bg-gradient-to-br from-green-400 to-green-600 rounded-2xl flex items-center justify-center mb-6">
+                                <span className="text-8xl">🍎</span>
+                            </div>
+                            <h3 className="text-3xl font-bold text-gray-800">تفاح الحظ</h3>
+                            <p className="text-gray-600 mt-2">Apple of Fortune</p>
+                        </Button>
+                    </motion.div>
+
+                    <motion.div
+                        whileHover={{ scale: 1.05, y: -10 }}
+                        whileTap={{ scale: 0.95 }}
+                    >
+                        <Button
+                            onClick={() => onGameSelect('crash')}
+                            className="bg-white rounded-3xl p-12 shadow-2xl text-center hover:shadow-3xl transition-all border-4 border-transparent hover:border-primary h-auto w-full flex-col"
+                            variant="outline"
+                        >
+                            <div className="w-full h-48 bg-gradient-to-br from-yellow-400 to-orange-600 rounded-2xl flex items-center justify-center mb-6">
+                                <span className="text-8xl">🚀</span>
+                            </div>
+                            <h3 className="text-3xl font-bold text-gray-800">كراش</h3>
+                            <p className="text-gray-600 mt-2">Crash</p>
+                        </Button>
+                    </motion.div>
+                </div>
+            </div>
+        </motion.div>
+    );
+}
