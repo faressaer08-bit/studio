@@ -1,8 +1,8 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, animate } from 'framer-motion';
 import { NasserusdtIcon } from './icons';
 
 const Circle = ({ onClick, isExpanding }: { onClick: () => void; isExpanding: boolean }) => {
@@ -31,13 +31,31 @@ const Circle = ({ onClick, isExpanding }: { onClick: () => void; isExpanding: bo
   );
 };
 
+const Counter = ({ from, to }: { from: number; to: number }) => {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const controls = animate(from, to, {
+      duration: 1.5,
+      ease: "easeInOut",
+      onUpdate(value) {
+        if (ref.current) {
+          ref.current.textContent = Math.round(value).toString();
+        }
+      },
+    });
+    return () => controls.stop();
+  }, [from, to]);
+
+  return <div ref={ref} />;
+}
+
 export default function LandingView({ onComplete }: { onComplete: () => void }) {
   const [isExpanding, setIsExpanding] = useState(false);
   const [placesLeft, setPlacesLeft] = useState(800);
+  const previousPlaces = useRef(800);
 
   useEffect(() => {
-    // This value would ideally be stored server-side to be consistent for all users.
-    // For this example, we'll use localStorage to persist it across reloads for a single user.
     const startTime = localStorage.getItem('countdownStartTime');
     const startPlaces = 800;
     const decreaseRatePerHour = 3;
@@ -52,15 +70,16 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
 
     const calculatePlaces = () => {
       const now = new Date();
-      // Use floating point for hours to get more precise countdown
       const hoursPassed = (now.getTime() - initialTime.getTime()) / (1000 * 60 * 60);
       const placesDecreased = Math.floor(hoursPassed * decreaseRatePerHour);
       const currentPlaces = Math.max(0, startPlaces - placesDecreased);
+      
+      previousPlaces.current = placesLeft;
       setPlacesLeft(currentPlaces);
     };
 
     calculatePlaces();
-    const interval = setInterval(calculatePlaces, 1000 * 60); 
+    const interval = setInterval(calculatePlaces, 1000 * 60 * 60); 
 
     return () => clearInterval(interval);
   }, []);
@@ -90,21 +109,11 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="bg-yellow-400 text-gray-900 font-bold text-xl py-2 px-6 rounded-full shadow-lg mb-12 flex items-center justify-center h-20"
+        className="bg-yellow-400 text-gray-900 font-bold text-xl py-2 px-6 rounded-full shadow-lg mb-12 flex flex-col items-center justify-center h-20"
       >
-        <div className="h-10 overflow-hidden relative w-20">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={placesLeft}
-              initial={{ y: 30, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -30, opacity: 0 }}
-              transition={{ duration: 0.5, ease: 'easeInOut' }}
-              className="absolute inset-0 flex items-center justify-center text-3xl font-mono"
-            >
-              {placesLeft}
-            </motion.div>
-          </AnimatePresence>
+        <div className="text-sm">المقاعد المتبقية</div>
+        <div className="text-3xl font-mono">
+            <Counter from={previousPlaces.current} to={placesLeft} />
         </div>
       </motion.div>
       <Circle onClick={handleCircleClick} isExpanding={isExpanding} />
