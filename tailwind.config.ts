@@ -10,7 +10,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
+        body: ['Tajawal', 'sans-serif'],
         headline: ['Tajawal', 'sans-serif'],
         'alt-headline': ['Tajawal', 'sans-serif'],
         code: ['monospace'],
