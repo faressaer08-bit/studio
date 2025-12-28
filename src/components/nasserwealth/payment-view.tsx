@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { CreditCard, Upload, CheckCircle, Smartphone, Building, Wallet, Star } from 'lucide-react';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useToast } from "@/hooks/use-toast"
@@ -10,9 +11,9 @@ import type { Game, AuthData, Plan } from '@/lib/types';
 import PlanCard from './plan-card';
 
 const paymentMethods = [
-    { id: 'baridimob', name: 'BaridiMob', icon: Smartphone, color: 'from-green-500 to-green-600' },
-    { id: 'ccp', name: 'CCP', icon: Building, color: 'from-yellow-500 to-yellow-600' },
-    { id: 'usdt', name: 'USDT', icon: Wallet, color: 'from-blue-500 to-blue-600' }
+    { id: 'baridimob', name: 'BaridiMob', icon: Smartphone, logo: '/baridimob-logo.png', color: 'from-green-500 to-green-600' },
+    { id: 'ccp', name: 'CCP', icon: Building, logo: '/ccp-logo.png', color: 'from-yellow-500 to-yellow-600' },
+    { id: 'usdt', name: 'USDT', icon: Wallet, logo: '/usdt-logo.png', color: 'from-blue-500 to-blue-600' }
 ];
 
 type PaymentMethod = 'baridimob' | 'ccp' | 'usdt' | '';
@@ -94,7 +95,9 @@ export default function PaymentView({ game, authData }: { game: Game; authData: 
                                             : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                                             }`}
                                     >
-                                        <method.icon className={`w-12 h-12 mb-1 ${selectedPaymentMethod === method.id ? 'text-white' : 'text-gray-600'}`} />
+                                        <div className="h-16 w-full flex items-center justify-center">
+                                            <Image src={method.logo} alt={`${method.name} logo`} width={100} height={64} className="object-contain" />
+                                        </div>
                                         <div className="text-xl font-bold">{method.name}</div>
                                     </Button>
                                 </motion.div>
