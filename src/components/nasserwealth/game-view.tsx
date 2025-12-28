@@ -43,8 +43,8 @@ export default function GameView({ onGameSelect }: { onGameSelect: (game: Game) 
                             className="bg-background rounded-3xl p-12 shadow-2xl text-center hover:shadow-3xl transition-all border-4 border-transparent hover:border-primary h-auto w-full flex-col"
                             variant="outline"
                         >
-                            <div className="w-full h-48 bg-gradient-to-br from-yellow-400 to-orange-600 rounded-2xl flex items-center justify-center mb-6">
-                                <span className="text-8xl">🚀</span>
+                             <div className="w-full h-48 bg-gradient-to-br from-yellow-400 to-orange-600 rounded-2xl flex items-center justify-center mb-6 relative overflow-hidden">
+                                <Image src="https://i.postimg.cc/prcT3qWk/blog_crash_1xbet_interlinking_comparison_AO.webp" alt="Crash Game" fill style={{objectFit: 'cover'}} />
                             </div>
                             <h3 className="text-3xl font-bold text-white">كراش</h3>
                             <p className="text-gray-400 mt-2">Crash</p>
