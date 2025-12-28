@@ -36,19 +36,33 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
   const [placesLeft, setPlacesLeft] = useState(800);
 
   useEffect(() => {
-    const startDate = new Date(); // Start counting from now
-    const initialPlaces = 800;
+    // This value would ideally be stored server-side to be consistent for all users.
+    // For this example, we'll use localStorage to persist it across reloads for a single user.
+    const startTime = localStorage.getItem('countdownStartTime');
+    const startPlaces = 800;
     const decreaseRatePerHour = 3;
+
+    let initialTime;
+    if (startTime) {
+      initialTime = new Date(parseInt(startTime, 10));
+    } else {
+      initialTime = new Date();
+      localStorage.setItem('countdownStartTime', initialTime.getTime().toString());
+    }
 
     const calculatePlaces = () => {
       const now = new Date();
-      const hoursPassed = Math.floor((now.getTime() - startDate.getTime()) / (1000 * 60 * 60));
-      const currentPlaces = Math.max(0, initialPlaces - (hoursPassed * decreaseRatePerHour));
+      // Use floating point for hours to get more precise countdown
+      const hoursPassed = (now.getTime() - initialTime.getTime()) / (1000 * 60 * 60);
+      const placesDecreased = Math.floor(hoursPassed * decreaseRatePerHour);
+      const currentPlaces = Math.max(0, startPlaces - placesDecreased);
       setPlacesLeft(currentPlaces);
     };
 
     calculatePlaces();
-    const interval = setInterval(calculatePlaces, 60 * 60 * 1000); // Update every hour
+    // Update every second to make the countdown feel more responsive, 
+    // even though the value only changes significantly every 20 minutes (for 1 place)
+    const interval = setInterval(calculatePlaces, 1000 * 60); // Update every minute for better performance
 
     return () => clearInterval(interval);
   }, []);
@@ -82,7 +96,7 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
       >
         <span>تبقى أماكن فقط للانضمام إلينا!</span>
         <div className="h-10 overflow-hidden relative w-20">
-          <AnimatePresence>
+          <AnimatePresence mode="wait">
             <motion.div
               key={placesLeft}
               initial={{ y: 30, opacity: 0 }}
