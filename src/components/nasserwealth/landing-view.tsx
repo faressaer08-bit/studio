@@ -119,7 +119,7 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
       <motion.h1
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="text-6xl md:text-8xl font-bold text-primary mb-4 text-center"
+        className="text-6xl md:text-8xl font-headline text-primary mb-4 text-center"
       >
         NASSERUSDT
       </motion.h1>
@@ -129,8 +129,8 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
         transition={{ delay: 0.2 }}
         className="bg-primary text-primary-foreground font-bold text-xl py-2 px-6 rounded-xl shadow-lg mb-12 flex flex-col items-center justify-center h-20"
       >
-        <div className="text-sm">المقاعد المتبقية</div>
-        <div className="text-3xl">
+        <div className="text-sm font-headline">المقاعد المتبقية</div>
+        <div className="text-3xl font-headline">
             <Counter to={placesLeft} />
         </div>
       </motion.div>
