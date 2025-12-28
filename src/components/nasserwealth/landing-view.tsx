@@ -1,11 +1,10 @@
 
 "use client";
 
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 
-const Circle = ({ onClick, isExpanding }: { onClick: () => void; isExpanding: boolean }) => {
+const Circle = ({ onClick }: { onClick: () => void;}) => {
   return (
     <motion.div
       className="relative cursor-pointer"
@@ -14,17 +13,12 @@ const Circle = ({ onClick, isExpanding }: { onClick: () => void; isExpanding: bo
       whileTap={{ scale: 0.95 }}
     >
       <motion.div
-        className="w-[250px] h-[250px] rounded-full bg-gradient-to-br from-primary to-blue-700 flex items-center justify-center shadow-2xl shadow-primary/50 border-4 border-white overflow-hidden"
-        animate={{
-          scale: isExpanding ? 50 : 1,
-        }}
-        transition={{ duration: 1, ease: "easeInOut" }}
+        className="w-[250px] h-[250px] rounded-full bg-gradient-to-br from-primary to-blue-700 flex items-center justify-center shadow-2xl shadow-primary/50 overflow-hidden"
       >
         <motion.div
           className="text-white w-full h-full flex items-center justify-center relative"
-          animate={{ opacity: isExpanding ? 0 : 1 }}
         >
-          <Image src="https://i.postimg.cc/D4c1nGyN/photo-2025-11-28-21-43-52.jpg" alt="Nasserusdt Logo" fill style={{objectFit: 'cover'}} />
+          <Image src="https://i.postimg.cc/fyT9p8dp/Capture_d_%C3%A9cran_2025_12_28_234227.jpg" alt="Nasserusdt Logo" fill style={{objectFit: 'cover'}} />
         </motion.div>
       </motion.div>
     </motion.div>
@@ -33,13 +27,9 @@ const Circle = ({ onClick, isExpanding }: { onClick: () => void; isExpanding: bo
 
 
 export default function LandingView({ onComplete }: { onComplete: () => void }) {
-  const [isExpanding, setIsExpanding] = useState(false);
 
   const handleCircleClick = () => {
-    setIsExpanding(true);
-    setTimeout(() => {
-      onComplete();
-    }, 1000);
+    onComplete();
   };
 
   return (
@@ -57,7 +47,7 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
         NASSERUSDT
       </motion.h1>
       
-      <Circle onClick={handleCircleClick} isExpanding={isExpanding} />
+      <Circle onClick={handleCircleClick} />
     </motion.div>
   );
 }
