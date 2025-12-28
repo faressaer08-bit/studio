@@ -55,7 +55,7 @@ export default function MainView({ onAuthComplete }: { onAuthComplete: (data: Au
                                 <div className={`w-16 h-16 ${feature.color} rounded-full flex items-center justify-center mx-auto mb-4`}>
                                     <feature.icon className="w-8 h-8 text-white" />
                                 </div>
-                                <h3 className="text-xl font-bold text-gray-800">{feature.title}</h3>
+                                <h3 className="text-xl font-bold text-white">{feature.title}</h3>
                             </Card>
                         </motion.div>
                     ))}
@@ -93,7 +93,7 @@ export default function MainView({ onAuthComplete }: { onAuthComplete: (data: Au
                         <div className="space-y-4">
                              {authMode === 'signup' && (
                                 <div>
-                                    <label className="block text-gray-700 font-semibold mb-2">اختر الكازينو</label>
+                                    <label className="block text-white font-semibold mb-2">اختر الكازينو</label>
                                     <div className="space-y-2">
                                         {(['1xBet', 'MelBet', 'LineBet'] as Casino[]).map((casino) => (
                                             <Button
@@ -111,7 +111,7 @@ export default function MainView({ onAuthComplete }: { onAuthComplete: (data: Au
                              )}
 
                             <div>
-                                <label className="block text-gray-700 font-semibold mb-2">معرف الكازينو</label>
+                                <label className="block text-white font-semibold mb-2">معرف الكازينو</label>
                                 <div className="relative">
                                     <Lock className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                                     <Input
@@ -125,7 +125,7 @@ export default function MainView({ onAuthComplete }: { onAuthComplete: (data: Au
                             </div>
 
                             <div>
-                                <label className="block text-gray-700 font-semibold mb-2">كلمة المرور</label>
+                                <label className="block text-white font-semibold mb-2">كلمة المرور</label>
                                 <div className="relative">
                                     <Lock className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
                                     <Input

@@ -22,14 +22,14 @@ export default function GameView({ onGameSelect }: { onGameSelect: (game: Game) 
                     >
                         <Button
                             onClick={() => onGameSelect('apples')}
-                            className="bg-white rounded-3xl p-12 shadow-2xl text-center hover:shadow-3xl transition-all border-4 border-transparent hover:border-primary h-auto w-full flex-col"
+                            className="bg-background rounded-3xl p-12 shadow-2xl text-center hover:shadow-3xl transition-all border-4 border-transparent hover:border-primary h-auto w-full flex-col"
                             variant="outline"
                         >
                             <div className="w-full h-48 bg-gradient-to-br from-green-400 to-green-600 rounded-2xl flex items-center justify-center mb-6">
                                 <span className="text-8xl">🍎</span>
                             </div>
-                            <h3 className="text-3xl font-bold text-gray-800">تفاح الحظ</h3>
-                            <p className="text-gray-600 mt-2">Apple of Fortune</p>
+                            <h3 className="text-3xl font-bold text-white">تفاح الحظ</h3>
+                            <p className="text-gray-400 mt-2">Apple of Fortune</p>
                         </Button>
                     </motion.div>
 
@@ -39,14 +39,14 @@ export default function GameView({ onGameSelect }: { onGameSelect: (game: Game) 
                     >
                         <Button
                             onClick={() => onGameSelect('crash')}
-                            className="bg-white rounded-3xl p-12 shadow-2xl text-center hover:shadow-3xl transition-all border-4 border-transparent hover:border-primary h-auto w-full flex-col"
+                            className="bg-background rounded-3xl p-12 shadow-2xl text-center hover:shadow-3xl transition-all border-4 border-transparent hover:border-primary h-auto w-full flex-col"
                             variant="outline"
                         >
                             <div className="w-full h-48 bg-gradient-to-br from-yellow-400 to-orange-600 rounded-2xl flex items-center justify-center mb-6">
                                 <span className="text-8xl">🚀</span>
                             </div>
-                            <h3 className="text-3xl font-bold text-gray-800">كراش</h3>
-                            <p className="text-gray-600 mt-2">Crash</p>
+                            <h3 className="text-3xl font-bold text-white">كراش</h3>
+                            <p className="text-gray-400 mt-2">Crash</p>
                         </Button>
                     </motion.div>
                 </div>

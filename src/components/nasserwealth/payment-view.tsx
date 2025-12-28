@@ -172,8 +172,8 @@ export default function PaymentView({ game, authData }: { game: Game; authData: 
                                     ) : (
                                         <div>
                                             <Upload className="w-16 h-16 text-primary/70 mb-4 mx-auto" />
-                                            <p className="text-xl font-bold text-gray-700 mb-2">اضغط لرفع صورة إثبات الدفع</p>
-                                            <p className="text-gray-500">PNG, JPG أو JPEG</p>
+                                            <p className="text-xl font-bold text-white mb-2">اضغط لرفع صورة إثبات الدفع</p>
+                                            <p className="text-gray-400">PNG, JPG أو JPEG</p>
                                         </div>
                                     )}
                                 </label>

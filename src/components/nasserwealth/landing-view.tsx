@@ -32,7 +32,7 @@ const Circle = ({ onClick, isExpanding }: { onClick: () => void; isExpanding: bo
           className="text-white p-8"
           animate={{ opacity: isExpanding ? 0 : 1 }}
         >
-          <NasserusdtIcon className="w-full h-full" />
+          
         </motion.div>
       </motion.div>
     </motion.div>

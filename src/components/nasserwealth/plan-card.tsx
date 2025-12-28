@@ -32,31 +32,31 @@ export default function PlanCard({ plan, title, priceDZD, priceUSDT, selectedPla
             <Button
                 onClick={() => onSelect(plan)}
                 variant="outline"
-                className={`h-auto w-full flex-col relative bg-white rounded-3xl p-10 shadow-xl transition-all ${selectedPlan === plan ? 'ring-4 ring-primary' : ''}`}
+                className={`h-auto w-full flex-col relative bg-background rounded-3xl p-10 shadow-xl transition-all ${selectedPlan === plan ? 'ring-4 ring-primary' : ''}`}
             >
                 {isPopular && (
                     <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-primary to-blue-800 text-white px-6 py-2 rounded-full text-sm font-bold shadow-lg flex items-center gap-1">
                         <Star className="w-4 h-4" /> الأكثر طلباً
                     </div>
                 )}
-                <h3 className={`text-3xl font-bold text-gray-800 mb-6 ${isPopular ? 'mt-4' : ''}`}>{title}</h3>
+                <h3 className={`text-3xl font-bold text-white mb-6 ${isPopular ? 'mt-4' : ''}`}>{title}</h3>
                 <div className="w-full space-y-4 mb-6 text-right">
                     <div>
                         <div className="text-2xl font-bold text-primary">{priceDZD} دج</div>
-                        <div className="text-gray-600">أو {priceUSDT} USDT</div>
+                        <div className="text-gray-400">أو {priceUSDT} USDT</div>
                     </div>
-                    <div className="border-t-2 border-gray-200 pt-4">
-                        <div className="text-green-600 font-bold text-xl mb-2">الربح المتوقع:</div>
+                    <div className="border-t-2 border-gray-700 pt-4">
+                        <div className="text-green-500 font-bold text-xl mb-2">الربح المتوقع:</div>
                         <div>
-                            <div className="text-2xl font-bold text-green-600">{currentProfit.dzd} دج</div>
-                            <div className="text-gray-600">
+                            <div className="text-2xl font-bold text-green-500">{currentProfit.dzd} دج</div>
+                            <div className="text-gray-400">
                                 أو {currentProfit.usdt} USDT
                             </div>
                         </div>
                     </div>
                 </div>
                  {isPopular && (
-                    <div className="bg-green-50 border-2 border-green-500 rounded-xl p-3 text-green-700 font-bold text-center w-full">
+                    <div className="bg-green-900/50 border-2 border-green-500 rounded-xl p-3 text-green-400 font-bold text-center w-full">
                         أكثر أماناً ✓
                     </div>
                 )}
