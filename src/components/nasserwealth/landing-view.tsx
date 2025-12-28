@@ -36,13 +36,21 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
   const [placesLeft, setPlacesLeft] = useState(800);
 
   useEffect(() => {
-    const startDate = new Date('2024-07-20'); 
-    const today = new Date();
-    const daysPassed = Math.floor((today.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24));
+    const startDate = new Date('2024-07-22T00:00:00Z'); 
     const initialPlaces = 850;
-    const decreaseRate = 2;
-    const currentPlaces = Math.max(0, initialPlaces - (daysPassed * decreaseRate) - Math.floor(Math.random() * 5));
-    setPlacesLeft(currentPlaces);
+    const decreaseRatePerHour = 3;
+
+    const calculatePlaces = () => {
+      const now = new Date();
+      const hoursPassed = Math.floor((now.getTime() - startDate.getTime()) / (1000 * 60 * 60));
+      const currentPlaces = Math.max(0, initialPlaces - (hoursPassed * decreaseRatePerHour));
+      setPlacesLeft(currentPlaces);
+    };
+
+    calculatePlaces();
+    const interval = setInterval(calculatePlaces, 60 * 60 * 1000); // Update every hour
+
+    return () => clearInterval(interval);
   }, []);
 
   const handleCircleClick = () => {
@@ -69,19 +77,11 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
       <motion.div 
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.4 }}
-        className="bg-yellow-400 text-gray-900 font-bold text-xl py-2 px-6 rounded-full shadow-lg mb-8"
+        transition={{ delay: 0.2 }}
+        className="bg-yellow-400 text-gray-900 font-bold text-xl py-2 px-6 rounded-full shadow-lg mb-12"
       >
         تبقى {placesLeft} أماكن فقط للانضمام إلينا!
       </motion.div>
-      <motion.p
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-        className="text-2xl text-gray-700 mb-12 text-center"
-      >
-        انقر للبدء
-      </motion.p>
       <Circle onClick={handleCircleClick} isExpanding={isExpanding} />
     </motion.div>
   );
