@@ -12,6 +12,7 @@ export default {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
         headline: ['Lalezar', 'sans-serif'],
+        'alt-headline': ['Cairo', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
