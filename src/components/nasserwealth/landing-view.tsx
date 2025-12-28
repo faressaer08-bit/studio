@@ -127,10 +127,10 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="bg-yellow-400 text-gray-900 font-bold text-xl py-2 px-6 rounded-full shadow-lg mb-12 flex flex-col items-center justify-center h-20"
+        className="bg-primary text-primary-foreground font-bold text-xl py-2 px-6 rounded-xl shadow-lg mb-12 flex flex-col items-center justify-center h-20"
       >
         <div className="text-sm">المقاعد المتبقية</div>
-        <div className="text-3xl font-mono">
+        <div className="text-3xl">
             <Counter to={placesLeft} />
         </div>
       </motion.div>
