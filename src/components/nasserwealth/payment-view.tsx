@@ -116,10 +116,6 @@ export default function PaymentView({ game, authData }: { game: Game; authData: 
                                        <div className="text-gray-600 text-sm font-semibold mb-1">RIP BaridiMob:</div>
                                        <div className="text-blue-600 text-xl font-bold font-mono select-all">00799999002484455871</div>
                                      </div>
-                                     <div className="bg-white rounded-xl p-4 shadow-md">
-                                       <div className="text-gray-600 text-sm font-semibold mb-1">الاسم:</div>
-                                       <div className="text-gray-800 text-lg font-bold">Saheb Wardia</div>
-                                     </div>
                                    </div>
                                 )}
                                 {selectedPaymentMethod === 'ccp' && (
