@@ -3,6 +3,7 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import ReviewsCarousel from './reviews-carousel';
 
 const Circle = ({ onClick }: { onClick: () => void;}) => {
   return (
@@ -37,7 +38,7 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="min-h-screen flex flex-col items-center justify-center px-4 gap-12"
+      className="min-h-screen flex flex-col items-center justify-center px-4 py-12 gap-12"
     >
       <motion.h1
         initial={{ opacity: 0, y: -20 }}
@@ -48,6 +49,11 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
       </motion.h1>
       
       <Circle onClick={handleCircleClick} />
+
+      <div className="w-full max-w-6xl mt-20">
+         <h2 className="text-5xl font-bold text-primary text-center mb-12">تقييمات المستخدمين</h2>
+         <ReviewsCarousel />
+      </div>
     </motion.div>
   );
 }

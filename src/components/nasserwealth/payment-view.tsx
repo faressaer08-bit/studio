@@ -1,14 +1,16 @@
+
 "use client";
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { CreditCard, Upload, CheckCircle, Smartphone, Building, Wallet, Star } from 'lucide-react';
+import { CreditCard, Upload, CheckCircle, Smartphone, Building, Wallet, Star, AlertTriangle } from 'lucide-react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useToast } from "@/hooks/use-toast"
 import type { Game, AuthData, Plan } from '@/lib/types';
 import PlanCard from './plan-card';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const paymentMethods = [
     { id: 'baridimob', name: 'BaridiMob', icon: Smartphone, color: 'from-green-500 to-green-600' },
@@ -189,6 +191,14 @@ export default function PaymentView({ game, authData, onPaymentSubmit }: { game:
                         إرسال الطلب
                     </Button>
                 </motion.div>
+
+                <Alert variant="destructive" className="mt-8 bg-destructive/10 border-destructive/50 text-destructive-foreground">
+                    <AlertTriangle className="h-5 w-5 !text-destructive" />
+                    <AlertTitle className="font-bold text-lg">تنبيه هام بخصوص سياسة الاسترداد</AlertTitle>
+                    <AlertDescription>
+                        الاشتراكات التي تتجاوز مدة ساعتين غير قابلة للاسترداد. الشركة غير مسؤولة عن أي محاولة لتحقيق أرباح تتجاوز التوقعات المذكورة، ولن يتم تعويض أي خسائر ناتجة عن ذلك.
+                    </AlertDescription>
+                </Alert>
 
                 <Card className="mt-8 text-center shadow-lg rounded-2xl">
                     <CardContent className="p-6">
