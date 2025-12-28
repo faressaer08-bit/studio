@@ -81,22 +81,24 @@ export default function MainView({ onAuthComplete }: { onAuthComplete: (data: Au
                         </div>
 
                         <div className="space-y-4">
-                            <div>
-                                <label className="block text-gray-700 font-semibold mb-2">اختر الكازينو</label>
-                                <div className="space-y-2">
-                                    {(['1xBet', 'MelBet', 'LineBet'] as Casino[]).map((casino) => (
-                                        <Button
-                                            key={casino}
-                                            onClick={() => setSelectedCasino(casino)}
-                                            variant={selectedCasino === casino ? 'default' : 'secondary'}
-                                            className="w-full p-4 h-auto rounded-xl font-bold text-lg justify-between"
-                                        >
-                                            <span>{casino}</span>
-                                            {selectedCasino === casino && <Check className="w-5 h-5" />}
-                                        </Button>
-                                    ))}
+                             {authMode === 'signup' && (
+                                <div>
+                                    <label className="block text-gray-700 font-semibold mb-2">اختر الكازينو</label>
+                                    <div className="space-y-2">
+                                        {(['1xBet', 'MelBet', 'LineBet'] as Casino[]).map((casino) => (
+                                            <Button
+                                                key={casino}
+                                                onClick={() => setSelectedCasino(casino)}
+                                                variant={selectedCasino === casino ? 'default' : 'secondary'}
+                                                className="w-full p-4 h-auto rounded-xl font-bold text-lg justify-between"
+                                            >
+                                                <span>{casino}</span>
+                                                {selectedCasino === casino && <Check className="w-5 h-5" />}
+                                            </Button>
+                                        ))}
+                                    </div>
                                 </div>
-                            </div>
+                             )}
 
                             <div>
                                 <label className="block text-gray-700 font-semibold mb-2">معرف الكازينو</label>
@@ -129,7 +131,7 @@ export default function MainView({ onAuthComplete }: { onAuthComplete: (data: Au
                             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                                 <Button
                                     onClick={handleContinueToGame}
-                                    disabled={!casinoId || !password || !selectedCasino}
+                                    disabled={!casinoId || !password || (authMode === 'signup' && !selectedCasino)}
                                     className="w-full py-4 h-auto rounded-xl font-bold text-lg shadow-lg"
                                 >
                                     متابعة <ArrowRight />

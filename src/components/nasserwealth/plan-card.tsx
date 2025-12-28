@@ -35,7 +35,7 @@ export default function PlanCard({ plan, title, priceDZD, priceUSDT, selectedPla
 
             const result = await getIncomeForecast({
                 game,
-                subscriptionPeriod: plan,
+                subscriptionPeriod: plan === '1hour' ? '1hour' : '2hours',
                 casino: authData.casino,
                 casinoId: authData.casinoId,
             });
