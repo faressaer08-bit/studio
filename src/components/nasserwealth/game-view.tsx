@@ -27,7 +27,7 @@ export default function GameView({ onGameSelect }: { onGameSelect: (game: Game) 
                             variant="outline"
                         >
                             <div className="w-full h-48 bg-gradient-to-br from-green-400 to-green-600 rounded-2xl flex items-center justify-center mb-6 relative overflow-hidden">
-                               <Image src="https://i.postimg.cc/XXSswMmZ/Capture-d-ecran-2025-12-28-233344-pnj.jpg" alt="Apple of Fortune" fill style={{objectFit: 'contain'}} />
+                               <Image src="https://i.postimg.cc/fyT9p8dp/Capture_d_%C3%A9cran_2025_12_28_234227.jpg" alt="Apple of Fortune" fill style={{objectFit: 'cover'}} />
                             </div>
                             <h3 className="text-3xl font-bold text-white">تفاح الحظ</h3>
                             <p className="text-gray-400 mt-2">Apple of Fortune</p>
