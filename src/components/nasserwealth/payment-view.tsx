@@ -9,11 +9,16 @@ import { Card, CardContent } from '@/components/ui/card';
 import { useToast } from "@/hooks/use-toast"
 import type { Game, AuthData, Plan } from '@/lib/types';
 import PlanCard from './plan-card';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+
+const baridimobLogo = PlaceHolderImages.find(p => p.id === 'baridimob-logo');
+const ccpLogo = PlaceHolderImages.find(p => p.id === 'ccp-logo');
+const usdtLogo = PlaceHolderImages.find(p => p.id === 'usdt-logo');
 
 const paymentMethods = [
-    { id: 'baridimob', name: 'BaridiMob', icon: Smartphone, logo: '/baridimob-logo.png', color: 'from-green-500 to-green-600' },
-    { id: 'ccp', name: 'CCP', icon: Building, logo: '/ccp-logo.png', color: 'from-yellow-500 to-yellow-600' },
-    { id: 'usdt', name: 'USDT', icon: Wallet, logo: '/usdt-logo.png', color: 'from-blue-500 to-blue-600' }
+    { id: 'baridimob', name: 'BaridiMob', icon: Smartphone, logo: baridimobLogo?.imageUrl || '', color: 'from-green-500 to-green-600' },
+    { id: 'ccp', name: 'CCP', icon: Building, logo: ccpLogo?.imageUrl || '', color: 'from-yellow-500 to-yellow-600' },
+    { id: 'usdt', name: 'USDT', icon: Wallet, logo: usdtLogo?.imageUrl || '', color: 'from-blue-500 to-blue-600' }
 ];
 
 type PaymentMethod = 'baridimob' | 'ccp' | 'usdt' | '';
@@ -96,7 +101,7 @@ export default function PaymentView({ game, authData }: { game: Game; authData: 
                                             }`}
                                     >
                                         <div className="h-16 w-full flex items-center justify-center">
-                                            <Image src={method.logo} alt={`${method.name} logo`} width={100} height={64} className="object-contain" />
+                                            {method.logo && <Image src={method.logo} alt={`${method.name} logo`} width={100} height={64} className="object-contain" />}
                                         </div>
                                         <div className="text-xl font-bold">{method.name}</div>
                                     </Button>
