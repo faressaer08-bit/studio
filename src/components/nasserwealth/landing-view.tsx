@@ -5,6 +5,14 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, animate } from 'framer-motion';
 import { NasserusdtIcon } from './icons';
 
+// Configuration for the countdown
+const CONFIG = {
+    startingPlaces: 800,
+    minimumPlaces: 5,
+    decreaseInterval: 45000, // 45 seconds in milliseconds
+    decreaseAmount: 1,
+};
+
 const Circle = ({ onClick, isExpanding }: { onClick: () => void; isExpanding: boolean }) => {
   return (
     <motion.div
@@ -31,58 +39,68 @@ const Circle = ({ onClick, isExpanding }: { onClick: () => void; isExpanding: bo
   );
 };
 
-const Counter = ({ from, to }: { from: number; to: number }) => {
+const Counter = ({ to }: { to: number }) => {
   const ref = useRef<HTMLDivElement>(null);
+  const previousValue = useRef<number | null>(null);
 
   useEffect(() => {
-    const controls = animate(from, to, {
-      duration: 1.5,
-      ease: "easeInOut",
-      onUpdate(value) {
-        if (ref.current) {
-          ref.current.textContent = Math.round(value).toString();
-        }
-      },
-    });
-    return () => controls.stop();
-  }, [from, to]);
+    const node = ref.current;
+    if (!node) return;
+
+    const from = previousValue.current ?? to;
+    
+    // Only animate if the value has changed
+    if (from !== to) {
+        const controls = animate(from, to, {
+          duration: 1.5,
+          ease: "easeInOut",
+          onUpdate(value) {
+            node.textContent = Math.round(value).toString();
+          },
+        });
+        // Store the new value for the next render
+        previousValue.current = to;
+        return () => controls.stop();
+    } else {
+        // If the value hasn't changed, just set the text content
+        node.textContent = to.toString();
+    }
+  }, [to]);
 
   return <div ref={ref} />;
 }
 
 export default function LandingView({ onComplete }: { onComplete: () => void }) {
   const [isExpanding, setIsExpanding] = useState(false);
-  const [placesLeft, setPlacesLeft] = useState(800);
-  const previousPlaces = useRef(800);
+  const [placesLeft, setPlacesLeft] = useState(CONFIG.startingPlaces);
 
   useEffect(() => {
-    const startTime = localStorage.getItem('countdownStartTime');
-    const startPlaces = 800;
-    const decreaseRatePerHour = 3;
+    const getInitialTime = (): number => {
+      const storedTime = localStorage.getItem('countdownStartTime');
+      if (storedTime) {
+        return parseInt(storedTime, 10);
+      }
+      const newTime = Date.now();
+      localStorage.setItem('countdownStartTime', newTime.toString());
+      return newTime;
+    };
 
-    let initialTime;
-    if (startTime) {
-      initialTime = new Date(parseInt(startTime, 10));
-    } else {
-      initialTime = new Date();
-      localStorage.setItem('countdownStartTime', initialTime.getTime().toString());
-    }
+    const initialTime = getInitialTime();
 
     const calculatePlaces = () => {
-      const now = new Date();
-      const hoursPassed = (now.getTime() - initialTime.getTime()) / (1000 * 60 * 60);
-      const placesDecreased = Math.floor(hoursPassed * decreaseRatePerHour);
-      const currentPlaces = Math.max(0, startPlaces - placesDecreased);
-      
-      previousPlaces.current = placesLeft;
+      const timePassed = Date.now() - initialTime;
+      const intervalsPassed = Math.floor(timePassed / CONFIG.decreaseInterval);
+      const placesDecreased = intervalsPassed * CONFIG.decreaseAmount;
+      const currentPlaces = Math.max(CONFIG.minimumPlaces, CONFIG.startingPlaces - placesDecreased);
       setPlacesLeft(currentPlaces);
     };
 
-    calculatePlaces();
-    const interval = setInterval(calculatePlaces, 1000 * 60 * 60); 
+    calculatePlaces(); // Initial calculation
+    const interval = setInterval(calculatePlaces, CONFIG.decreaseInterval); 
 
     return () => clearInterval(interval);
   }, []);
+
 
   const handleCircleClick = () => {
     setIsExpanding(true);
@@ -113,7 +131,7 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
       >
         <div className="text-sm">المقاعد المتبقية</div>
         <div className="text-3xl font-mono">
-            <Counter from={previousPlaces.current} to={placesLeft} />
+            <Counter to={placesLeft} />
         </div>
       </motion.div>
       <Circle onClick={handleCircleClick} isExpanding={isExpanding} />
