@@ -9,6 +9,7 @@ import MainView from '@/components/nasserwealth/main-view';
 import GameView from '@/components/nasserwealth/game-view';
 import PaymentView from '@/components/nasserwealth/payment-view';
 import ConfirmationView from '@/components/nasserwealth/confirmation-view';
+import CrashGameView from '@/components/nasserwealth/crash-game-view';
 
 
 export default function Home() {
@@ -19,6 +20,12 @@ export default function Home() {
     password: '',
   });
   const [game, setGame] = useState<Game>('');
+
+  const reset = () => {
+    setPage('main');
+    setAuthData({ casino: '', casinoId: '', password: '' });
+    setGame('');
+  };
 
   const handleLandingComplete = () => {
     setPage('main');
@@ -31,11 +38,24 @@ export default function Home() {
 
   const handleGameSelect = (selectedGame: Game) => {
     setGame(selectedGame);
-    setPage('payment');
+    if (selectedGame === 'crash') {
+        setPage('payment');
+    } else if (selectedGame === 'apples') {
+        setPage('payment');
+    }
   };
 
   const handlePaymentSubmit = () => {
     setPage('confirmation');
+  }
+
+  const handleConfirmationComplete = () => {
+    if (game === 'crash') {
+      setPage('crash-game');
+    } else {
+      // For now, just go back to the game selection for other games
+      setPage('game');
+    }
   }
   
   const CurrentPage = () => {
@@ -49,7 +69,9 @@ export default function Home() {
       case 'payment':
         return <PaymentView key="payment" game={game} authData={authData} onPaymentSubmit={handlePaymentSubmit} />;
       case 'confirmation':
-        return <ConfirmationView key="confirmation" />;
+        return <ConfirmationView key="confirmation" onComplete={handleConfirmationComplete} />;
+      case 'crash-game':
+        return <CrashGameView key="crash-game" onReset={reset} onGameChange={() => setPage('game')} />;
       default:
         return <LandingView key="default" onComplete={handleLandingComplete} />;
     }

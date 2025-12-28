@@ -1,11 +1,22 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { Loader, Phone, Instagram } from 'lucide-react';
+import { Loader, Phone, Instagram, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { useEffect } from 'react';
 
-export default function ConfirmationView() {
+export default function ConfirmationView({ onComplete }: { onComplete: () => void }) {
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            onComplete();
+        }, 5000); // Wait 5 seconds before showing the button
+
+        return () => clearTimeout(timer);
+    }, [onComplete]);
+
+
     return (
         <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -26,10 +37,21 @@ export default function ConfirmationView() {
                 <h2 className="text-5xl font-bold text-white mb-6">جاري تأكيد الدفع...</h2>
 
                 <p className="text-lg text-gray-300 mb-10 max-w-md mx-auto">
-                    سيتم مراجعة طلبك والتحقق من عملية الدفع. سيتم التواصل معك قريباً.
+                    سيتم مراجعة طلبك والتحقق من عملية الدفع. سيتم تفعيل حسابك قريباً.
                 </p>
 
-                <div className="bg-background/50 rounded-2xl p-8 border border-border">
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 5 }}
+                >
+                     <Button onClick={onComplete} className="py-4 h-auto rounded-xl font-bold text-lg shadow-lg">
+                        بدء اللعب <ArrowRight />
+                    </Button>
+                </motion.div>
+
+
+                <div className="bg-background/50 rounded-2xl p-8 border border-border mt-10">
                     <h3 className="text-2xl font-bold text-primary mb-6">هل تواجه مشكلة؟</h3>
                     <p className="text-gray-400 mb-6">إذا واجهتك أي مشكلة أو كان لديك استفسار، تواصل معنا عبر:</p>
                     <div className="flex flex-col md:flex-row justify-center items-center gap-6">
