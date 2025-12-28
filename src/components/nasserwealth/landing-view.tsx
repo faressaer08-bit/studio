@@ -36,7 +36,7 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
   const [placesLeft, setPlacesLeft] = useState(800);
 
   useEffect(() => {
-    const startDate = new Date('2024-07-24T00:00:00Z'); 
+    const startDate = new Date(); // Start counting from now
     const initialPlaces = 800;
     const decreaseRatePerHour = 3;
 
