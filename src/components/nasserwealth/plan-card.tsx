@@ -1,12 +1,9 @@
 "use client";
 
-import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { Plan, Game, AuthData } from '@/lib/types';
-import { getIncomeForecast } from '@/app/actions';
-import { SmartIncomeForecastingOutput } from '@/ai/flows/smart-income-forecasting';
 import { Skeleton } from '@/components/ui/skeleton';
 
 interface PlanCardProps {
@@ -21,35 +18,14 @@ interface PlanCardProps {
     authData: AuthData;
 }
 
-export default function PlanCard({ plan, title, priceDZD, priceUSDT, selectedPlan, onSelect, isPopular = false, game, authData }: PlanCardProps) {
-    const [forecast, setForecast] = useState<SmartIncomeForecastingOutput | null>(null);
-    const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+export default function PlanCard({ plan, title, priceDZD, priceUSDT, selectedPlan, onSelect, isPopular = false }: PlanCardProps) {
+    
+    const profit = {
+        '1hour': { dzd: '50,000', usdt: '180' },
+        '2hours': { dzd: '100,000', usdt: '400' }
+    };
 
-    useEffect(() => {
-        const fetchForecast = async () => {
-            if (!game || !authData.casino || !authData.casinoId) return;
-            
-            setIsLoading(true);
-            setError(null);
-
-            const result = await getIncomeForecast({
-                game,
-                subscriptionPeriod: plan === '1hour' ? '1hour' : '2hours',
-                casino: authData.casino,
-                casinoId: authData.casinoId,
-            });
-
-            if (result.success && result.data) {
-                setForecast(result.data);
-            } else {
-                setError(result.error || 'Failed to load forecast.');
-            }
-            setIsLoading(false);
-        };
-
-        fetchForecast();
-    }, [game, plan, authData.casino, authData.casinoId]);
+    const currentProfit = profit[plan] || { dzd: 'N/A', usdt: 'N/A'};
 
     return (
         <motion.div whileHover={{ scale: 1.05, y: -10 }} whileTap={{ scale: 0.95 }} className="relative">
@@ -71,21 +47,12 @@ export default function PlanCard({ plan, title, priceDZD, priceUSDT, selectedPla
                     </div>
                     <div className="border-t-2 border-gray-200 pt-4">
                         <div className="text-green-600 font-bold text-xl mb-2">الربح المتوقع:</div>
-                        {isLoading ? (
-                            <div className="space-y-2">
-                                <Skeleton className="h-8 w-3/4" />
-                                <Skeleton className="h-5 w-1/2" />
+                        <div>
+                            <div className="text-2xl font-bold text-green-600">{currentProfit.dzd} دج</div>
+                            <div className="text-gray-600">
+                                أو {currentProfit.usdt} USDT
                             </div>
-                        ) : error ? (
-                            <div className="text-destructive text-sm">{error}</div>
-                        ) : forecast ? (
-                           <div>
-                             <div className="text-2xl font-bold text-green-600">{forecast.expectedIncome.toLocaleString()} دج</div>
-                             <div className="text-gray-600">
-                                {forecast.reasons} (ثقة: {forecast.confidenceLevel})
-                            </div>
-                           </div>
-                        ) : null}
+                        </div>
                     </div>
                 </div>
                  {isPopular && (
