@@ -11,8 +11,8 @@ export default {
     extend: {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
-        headline: ['Lalezar', 'sans-serif'],
-        'alt-headline': ['Cairo', 'sans-serif'],
+        headline: ['Tajawal', 'sans-serif'],
+        'alt-headline': ['Tajawal', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
