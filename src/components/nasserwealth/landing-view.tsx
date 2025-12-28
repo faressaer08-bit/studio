@@ -22,7 +22,7 @@ const Circle = ({ onClick, isExpanding }: { onClick: () => void; isExpanding: bo
       whileTap={{ scale: 0.95 }}
     >
       <motion.div
-        className="w-[250px] h-[250px] rounded-full bg-gradient-to-br from-primary to-blue-700 flex items-center justify-center shadow-2xl border-4 border-white overflow-hidden p-4"
+        className="w-[250px] h-[250px] rounded-full bg-gradient-to-br from-primary to-blue-700 flex items-center justify-center shadow-2xl border-4 border-white overflow-hidden"
         animate={{
           scale: isExpanding ? 50 : 1,
         }}
@@ -32,7 +32,7 @@ const Circle = ({ onClick, isExpanding }: { onClick: () => void; isExpanding: bo
           className="text-white w-full h-full flex items-center justify-center relative"
           animate={{ opacity: isExpanding ? 0 : 1 }}
         >
-          <Image src="https://i.postimg.cc/D4c1nGyN/photo-2025-11-28-21-43-52.jpg" alt="Nasserusdt Logo" fill style={{objectFit: 'contain'}} />
+          <Image src="https://i.postimg.cc/D4c1nGyN/photo-2025-11-28-21-43-52.jpg" alt="Nasserusdt Logo" fill style={{objectFit: 'cover'}} />
         </motion.div>
       </motion.div>
     </motion.div>
@@ -119,7 +119,7 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
       <motion.h1
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="text-6xl md:text-8xl font-alt-headline text-primary mb-4 text-center"
+        className="text-6xl md:text-8xl font-alt-headline text-white mb-4 text-center"
       >
         NASSERUSDT
       </motion.h1>
