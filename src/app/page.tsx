@@ -8,6 +8,7 @@ import LandingView from '@/components/nasserwealth/landing-view';
 import MainView from '@/components/nasserwealth/main-view';
 import GameView from '@/components/nasserwealth/game-view';
 import PaymentView from '@/components/nasserwealth/payment-view';
+import ConfirmationView from '@/components/nasserwealth/confirmation-view';
 
 
 export default function Home() {
@@ -32,6 +33,10 @@ export default function Home() {
     setGame(selectedGame);
     setPage('payment');
   };
+
+  const handlePaymentSubmit = () => {
+    setPage('confirmation');
+  }
   
   const CurrentPage = () => {
     switch (page) {
@@ -42,7 +47,9 @@ export default function Home() {
       case 'game':
         return <GameView key="game" onGameSelect={handleGameSelect} />;
       case 'payment':
-        return <PaymentView key="payment" game={game} authData={authData} />;
+        return <PaymentView key="payment" game={game} authData={authData} onPaymentSubmit={handlePaymentSubmit} />;
+      case 'confirmation':
+        return <ConfirmationView key="confirmation" />;
       default:
         return <LandingView key="default" onComplete={handleLandingComplete} />;
     }

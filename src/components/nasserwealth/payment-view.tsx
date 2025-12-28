@@ -18,7 +18,7 @@ const paymentMethods = [
 
 type PaymentMethod = 'baridimob' | 'ccp' | 'usdt' | '';
 
-export default function PaymentView({ game, authData }: { game: Game; authData: AuthData }) {
+export default function PaymentView({ game, authData, onPaymentSubmit }: { game: Game; authData: AuthData; onPaymentSubmit: () => void; }) {
     const [selectedPlan, setSelectedPlan] = useState<Plan>('');
     const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<PaymentMethod>('');
     const [paymentProof, setPaymentProof] = useState<File | null>(null);
@@ -41,9 +41,10 @@ export default function PaymentView({ game, authData }: { game: Game; authData: 
         if (selectedPlan && selectedPaymentMethod && paymentProof) {
             toast({
                 title: "تم إرسال طلبك بنجاح!",
-                description: "سيتم التواصل معك قريباً.",
+                description: "سيتم نقلك إلى صفحة التأكيد.",
                 variant: "default",
             });
+            onPaymentSubmit();
         }
     };
 
