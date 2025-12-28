@@ -3,16 +3,96 @@
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import AppHeader from './app-header';
+import React, { useRef, useEffect, useState } from 'react';
+
+const PlaneAnimation = () => {
+    const canvasRef = useRef<HTMLCanvasElement>(null);
+    const animationFrameId = useRef<number>();
+    const x = useRef(0);
+    const y = useRef(0);
+    const mult = useRef(1.00);
+
+    useEffect(() => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let isAnimating = true;
+
+        const resize = () => {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            x.current = canvas.width * 0.15;
+            y.current = canvas.height * 0.75;
+        };
+
+        const drawPlane = (px: number, py: number) => {
+            ctx.fillStyle = "#00eaff";
+            ctx.beginPath();
+            ctx.moveTo(px, py);
+            ctx.lineTo(px - 30, py + 12);
+            ctx.lineTo(px - 30, py - 12);
+            ctx.closePath();
+            ctx.fill();
+        };
+
+        const animate = () => {
+            if (!isAnimating) return;
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Movement
+            x.current += canvas.width * 0.0015;
+            y.current -= canvas.height * 0.0012;
+
+            // Multiplier
+            mult.current += 0.01;
+
+            // Stop condition (example)
+            if (mult.current > 5.00) { // Let's make it crash at 5x for demo
+                ctx.font = "bold 48px Arial";
+                ctx.fillStyle = "red";
+                ctx.textAlign = "center";
+                ctx.fillText(`CRASHED @ ${mult.current.toFixed(2)}x`, canvas.width / 2, canvas.height / 2);
+                isAnimating = false;
+                // Optional: Reset button can re-initialize animation
+                return;
+            }
+
+            // Plane
+            drawPlane(x.current, y.current);
+
+            // Text next to the plane
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 18px Arial";
+            ctx.fillText(mult.current.toFixed(2) + "x", x.current + 12, y.current + 6);
+            
+            animationFrameId.current = requestAnimationFrame(animate);
+        };
+        
+        resize();
+        window.addEventListener("resize", resize);
+        
+        // Start animation
+        animate();
+
+        return () => {
+            window.removeEventListener("resize", resize);
+            if (animationFrameId.current) {
+                cancelAnimationFrame(animationFrameId.current);
+            }
+            isAnimating = false;
+        };
+    }, []);
+
+    return <canvas ref={canvasRef} className="w-full h-96 bg-secondary/50 rounded-2xl border-2 border-dashed border-primary/30" />;
+};
+
 
 export default function CrashGameView({ onReset, onGameChange }: { onReset: () => void; onGameChange: () => void; }) {
     
-    // Placeholder for plane animation and game logic
-    const PlaneAnimation = () => (
-        <div className="w-full h-96 bg-secondary/50 rounded-2xl flex items-center justify-center border-2 border-dashed border-primary/30">
-            <p className="text-primary font-bold text-2xl">[Animation of plane taking off and crashing]</p>
-        </div>
-    );
-
     return (
         <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
