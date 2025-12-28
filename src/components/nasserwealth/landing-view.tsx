@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { NasserusdtIcon } from './icons';
 
 const Circle = ({ onClick, isExpanding }: { onClick: () => void; isExpanding: boolean }) => {
@@ -36,8 +36,8 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
   const [placesLeft, setPlacesLeft] = useState(800);
 
   useEffect(() => {
-    const startDate = new Date('2024-07-22T00:00:00Z'); 
-    const initialPlaces = 850;
+    const startDate = new Date('2024-07-24T00:00:00Z'); 
+    const initialPlaces = 800;
     const decreaseRatePerHour = 3;
 
     const calculatePlaces = () => {
@@ -78,9 +78,23 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="bg-yellow-400 text-gray-900 font-bold text-xl py-2 px-6 rounded-full shadow-lg mb-12"
+        className="bg-yellow-400 text-gray-900 font-bold text-xl py-2 px-6 rounded-full shadow-lg mb-12 flex flex-col items-center"
       >
-        تبقى {placesLeft} أماكن فقط للانضمام إلينا!
+        <span>تبقى أماكن فقط للانضمام إلينا!</span>
+        <div className="h-10 overflow-hidden relative w-20">
+          <AnimatePresence>
+            <motion.div
+              key={placesLeft}
+              initial={{ y: 30, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: -30, opacity: 0 }}
+              transition={{ duration: 0.5, ease: 'easeInOut' }}
+              className="absolute inset-0 flex items-center justify-center text-2xl font-mono"
+            >
+              {placesLeft}
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </motion.div>
       <Circle onClick={handleCircleClick} isExpanding={isExpanding} />
     </motion.div>
