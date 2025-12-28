@@ -18,7 +18,7 @@ const Circle = ({ onClick }: { onClick: () => void;}) => {
         <motion.div
           className="text-white w-full h-full flex items-center justify-center relative"
         >
-          <Image src="https://i.postimg.cc/fyT9p8dp/Capture_d_%C3%A9cran_2025_12_28_234227.jpg" alt="Nasserusdt Logo" fill style={{objectFit: 'cover'}} />
+          <Image src="https://i.postimg.cc/gjCsyq9G/photo_2025_11_28_21_43_52.jpg" alt="Nasserusdt Logo" fill style={{objectFit: 'cover'}} />
         </motion.div>
       </motion.div>
     </motion.div>

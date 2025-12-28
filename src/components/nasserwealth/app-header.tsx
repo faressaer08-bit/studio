@@ -31,7 +31,7 @@ export default function AppHeader({ onReset, onGameChange }: { onReset: () => vo
         </DropdownMenu>
 
         <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-primary">
-             <Image src="https://i.postimg.cc/fyT9p8dp/Capture_d_%C3%A9cran_2025_12_28_234227.jpg" alt="Nasserusdt Logo" width={64} height={64} style={{objectFit: 'cover'}} />
+             <Image src="https://i.postimg.cc/gjCsyq9G/photo_2025_11_28_21_43_52.jpg" alt="Nasserusdt Logo" width={64} height={64} style={{objectFit: 'cover'}} />
         </div>
     </header>
   );
