@@ -12,6 +12,7 @@ const Circle = ({ onClick }: { onClick: () => void;}) => {
       onClick={onClick}
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
+      transition={{ type: 'spring', stiffness: 300 }}
     >
       <motion.div
         className="w-[250px] h-[250px] rounded-full bg-gradient-to-br from-primary to-blue-700 flex items-center justify-center shadow-2xl shadow-primary/50 overflow-hidden"
@@ -50,7 +51,7 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
       
       <Circle onClick={handleCircleClick} />
 
-      <div className="w-full max-w-6xl mt-20">
+      <div className="w-full max-w-6xl mt-20 overflow-hidden">
          <h2 className="text-5xl font-bold text-primary text-center mb-12">تقييمات المستخدمين</h2>
          <ReviewsCarousel />
       </div>

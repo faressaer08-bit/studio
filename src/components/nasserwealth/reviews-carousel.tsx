@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from 'framer-motion';
@@ -11,7 +12,7 @@ export default function ReviewsCarousel() {
     return (
         <motion.div
             className="flex gap-6"
-            animate={{ x: [0, -3840] }} // Adjust based on card width and gap
+            animate={{ x: [0, -3840] }} // Adjust based on card width (350) + gap (24) * number of original cards (15) * 2
             transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
         >
             {extendedReviews.map((review, i) => (
