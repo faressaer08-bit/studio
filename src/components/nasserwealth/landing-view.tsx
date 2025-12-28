@@ -10,9 +10,9 @@ const Circle = ({ onClick }: { onClick: () => void;}) => {
     <motion.div
       className="relative cursor-pointer"
       onClick={onClick}
-      whileHover={{ scale: 1.05 }}
+      whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.95 }}
-      transition={{ type: 'spring', stiffness: 300 }}
+      transition={{ type: 'spring', stiffness: 400, damping: 17 }}
     >
       <motion.div
         className="w-[250px] h-[250px] rounded-full bg-gradient-to-br from-primary to-blue-700 flex items-center justify-center shadow-2xl shadow-primary/50 overflow-hidden"
@@ -45,6 +45,7 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         className="text-6xl md:text-8xl font-black tracking-wider text-white mb-4 text-center"
+        style={{ letterSpacing: '0.1em' }}
       >
         NASSERUSDT
       </motion.h1>

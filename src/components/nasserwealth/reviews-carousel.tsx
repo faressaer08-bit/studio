@@ -10,24 +10,33 @@ export default function ReviewsCarousel() {
     const extendedReviews = [...reviews, ...reviews, ...reviews];
     
     return (
-        <motion.div
-            className="flex gap-6"
-            animate={{ x: [0, -3840] }} // Adjust based on card width (350) + gap (24) * number of original cards (15) * 2
-            transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-        >
-            {extendedReviews.map((review, i) => (
-                <Card key={i} className="min-w-[350px] rounded-2xl shadow-xl bg-secondary">
-                    <CardContent className="p-6">
-                        <div className="flex items-center gap-1 mb-3">
-                            {[...Array(review.rating)].map((_, j) => (
-                                <Star key={j} className="w-5 h-5 text-yellow-400 fill-yellow-400" />
-                            ))}
-                        </div>
-                        <p className="text-white font-semibold mb-2">{review.name}</p>
-                        <p className="text-gray-300">{review.text}</p>
-                    </CardContent>
-                </Card>
-            ))}
-        </motion.div>
+        <div className="overflow-hidden w-full">
+            <motion.div
+                className="flex gap-6"
+                animate={{ x: ['0%', '-100%'] }}
+                transition={{
+                    x: {
+                        duration: 60,
+                        repeat: Infinity,
+                        repeatType: 'loop',
+                        ease: 'linear',
+                    },
+                }}
+            >
+                {extendedReviews.map((review, i) => (
+                    <Card key={i} className="min-w-[350px] rounded-2xl shadow-xl bg-secondary">
+                        <CardContent className="p-6">
+                            <div className="flex items-center gap-1 mb-3">
+                                {[...Array(review.rating)].map((_, j) => (
+                                    <Star key={j} className="w-5 h-5 text-yellow-400 fill-yellow-400" />
+                                ))}
+                            </div>
+                            <p className="text-white font-semibold mb-2">{review.name}</p>
+                            <p className="text-gray-300">{review.text}</p>
+                        </CardContent>
+                    </Card>
+                ))}
+            </motion.div>
+        </div>
     );
 }
