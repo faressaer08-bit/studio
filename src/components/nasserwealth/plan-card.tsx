@@ -49,7 +49,7 @@ export default function PlanCard({ plan, title, priceDZD, priceUSDT, selectedPla
         };
 
         fetchForecast();
-    }, [game, plan, authData]);
+    }, [game, plan, authData.casino, authData.casinoId]);
 
     return (
         <motion.div whileHover={{ scale: 1.05, y: -10 }} whileTap={{ scale: 0.95 }} className="relative">
@@ -78,14 +78,14 @@ export default function PlanCard({ plan, title, priceDZD, priceUSDT, selectedPla
                             </div>
                         ) : error ? (
                             <div className="text-destructive text-sm">{error}</div>
-                        ) : forecast && (
+                        ) : forecast ? (
                            <div>
                              <div className="text-2xl font-bold text-green-600">{forecast.expectedIncome.toLocaleString()} دج</div>
                              <div className="text-gray-600">
                                 {forecast.reasons} (ثقة: {forecast.confidenceLevel})
                             </div>
                            </div>
-                        )}
+                        ) : null}
                     </div>
                 </div>
                  {isPopular && (
