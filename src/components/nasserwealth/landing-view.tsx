@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { NasserusdtIcon } from './icons';
 
@@ -32,6 +33,17 @@ const Circle = ({ onClick, isExpanding }: { onClick: () => void; isExpanding: bo
 
 export default function LandingView({ onComplete }: { onComplete: () => void }) {
   const [isExpanding, setIsExpanding] = useState(false);
+  const [placesLeft, setPlacesLeft] = useState(800);
+
+  useEffect(() => {
+    const startDate = new Date('2024-07-20'); 
+    const today = new Date();
+    const daysPassed = Math.floor((today.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24));
+    const initialPlaces = 850;
+    const decreaseRate = 2;
+    const currentPlaces = Math.max(0, initialPlaces - (daysPassed * decreaseRate) - Math.floor(Math.random() * 5));
+    setPlacesLeft(currentPlaces);
+  }, []);
 
   const handleCircleClick = () => {
     setIsExpanding(true);
@@ -50,15 +62,23 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
       <motion.h1
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="text-6xl md:text-8xl font-bold text-primary mb-8 text-center"
+        className="text-6xl md:text-8xl font-bold text-primary mb-4 text-center"
       >
         NASSERUSDT
       </motion.h1>
+      <motion.div 
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.4 }}
+        className="bg-yellow-400 text-gray-900 font-bold text-xl py-2 px-6 rounded-full shadow-lg mb-8"
+      >
+        تبقى {placesLeft} أماكن فقط للانضمام إلينا!
+      </motion.div>
       <motion.p
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="text-2xl text-gray-700 mb-16 text-center"
+        className="text-2xl text-gray-700 mb-12 text-center"
       >
         انقر للبدء
       </motion.p>
