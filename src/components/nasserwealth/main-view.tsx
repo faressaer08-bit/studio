@@ -16,16 +16,23 @@ const features = [
 ];
 
 export default function MainView({ onAuthComplete }: { onAuthComplete: (data: AuthData) => void }) {
-    const [authMode, setAuthMode] = useState('login');
+    const [authMode, setAuthMode] = useState<'login' | 'signup'>('login');
     const [selectedCasino, setSelectedCasino] = useState<Casino>('');
     const [casinoId, setCasinoId] = useState('');
     const [password, setPassword] = useState('');
 
     const handleContinueToGame = () => {
-        if (casinoId && password && selectedCasino) {
+        if (authMode === 'login' && casinoId && password) {
+            // For login, we assume a casino but don't require selection here.
+            // You might want to pass a default or handle this differently.
+            onAuthComplete({ casino: selectedCasino || '1xBet', casinoId, password });
+        } else if (authMode === 'signup' && casinoId && password && selectedCasino) {
             onAuthComplete({ casino: selectedCasino, casinoId, password });
         }
     };
+
+    const isLoginDisabled = authMode === 'login' && (!casinoId || !password);
+    const isSignupDisabled = authMode === 'signup' && (!casinoId || !password || !selectedCasino);
 
     return (
         <motion.div
@@ -72,7 +79,10 @@ export default function MainView({ onAuthComplete }: { onAuthComplete: (data: Au
                                 تسجيل الدخول
                             </Button>
                             <Button
-                                onClick={() => setAuthMode('signup')}
+                                onClick={() => {
+                                    setAuthMode('signup');
+                                    setSelectedCasino(''); // Reset casino selection on mode change
+                                }}
                                 variant={authMode === 'signup' ? 'default' : 'secondary'}
                                 className="flex-1 py-3 h-auto rounded-xl font-bold"
                             >
@@ -131,7 +141,7 @@ export default function MainView({ onAuthComplete }: { onAuthComplete: (data: Au
                             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                                 <Button
                                     onClick={handleContinueToGame}
-                                    disabled={!casinoId || !password || (authMode === 'signup' && !selectedCasino)}
+                                    disabled={authMode === 'login' ? isLoginDisabled : isSignupDisabled}
                                     className="w-full py-4 h-auto rounded-xl font-bold text-lg shadow-lg"
                                 >
                                     متابعة <ArrowRight />
