@@ -66,7 +66,7 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
         <h2 className="text-4xl sm:text-5xl font-bold text-primary mb-8">شاهد كيف يعمل</h2>
         <div className="rounded-2xl overflow-hidden shadow-2xl border-2 border-primary/20 aspect-video">
              <video 
-                src="https://videos.pexels.com/video-files/3844625/3844625-hd_1920_1080_25fps.mp4" 
+                src="https://videos.pexels.com/video-files/5495252/5495252-hd_1920_1080_25fps.mp4" 
                 autoPlay 
                 loop 
                 muted 
