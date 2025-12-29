@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from 'framer-motion';
@@ -32,23 +33,23 @@ export default function PlanCard({ plan, title, priceDZD, priceUSDT, selectedPla
             <Button
                 onClick={() => onSelect(plan)}
                 variant="outline"
-                className={`h-auto w-full flex-col relative bg-background rounded-3xl p-10 shadow-xl transition-all ${selectedPlan === plan ? 'ring-4 ring-primary' : ''}`}
+                className={`h-auto w-full flex-col relative bg-background rounded-3xl p-6 sm:p-10 shadow-xl transition-all ${selectedPlan === plan ? 'ring-2 md:ring-4 ring-primary' : ''}`}
             >
                 {isPopular && (
-                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-primary to-blue-800 text-white px-6 py-2 rounded-full text-sm font-bold shadow-lg flex items-center gap-1">
+                    <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-primary to-blue-800 text-white px-4 py-1 sm:px-6 sm:py-2 rounded-full text-xs sm:text-sm font-bold shadow-lg flex items-center gap-1">
                         <Star className="w-4 h-4" /> الأكثر طلباً
                     </div>
                 )}
-                <h3 className={`text-3xl font-bold text-white mb-6 ${isPopular ? 'mt-4' : ''}`}>{title}</h3>
+                <h3 className={`text-2xl sm:text-3xl font-bold text-white mb-6 ${isPopular ? 'mt-4' : ''}`}>{title}</h3>
                 <div className="w-full space-y-4 mb-6 text-right">
                     <div>
-                        <div className="text-2xl font-bold text-primary">{priceDZD} دج</div>
+                        <div className="text-xl sm:text-2xl font-bold text-primary">{priceDZD} دج</div>
                         <div className="text-gray-400">أو {priceUSDT} USDT</div>
                     </div>
                     <div className="border-t-2 border-gray-700 pt-4">
-                        <div className="text-green-500 font-bold text-xl mb-2">الربح المتوقع:</div>
+                        <div className="text-green-500 font-bold text-lg sm:text-xl mb-2">الربح المتوقع:</div>
                         <div>
-                            <div className="text-2xl font-bold text-green-500">{currentProfit.dzd} دج</div>
+                            <div className="text-xl sm:text-2xl font-bold text-green-500">{currentProfit.dzd} دج</div>
                             <div className="text-gray-400">
                                 أو {currentProfit.usdt} USDT
                             </div>

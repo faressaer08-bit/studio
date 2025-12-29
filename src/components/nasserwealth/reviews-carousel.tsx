@@ -10,21 +10,10 @@ export default function ReviewsCarousel() {
     const extendedReviews = [...reviews, ...reviews, ...reviews];
     
     return (
-        <div className="overflow-hidden w-full">
-            <motion.div
-                className="flex gap-6"
-                animate={{ x: ['0%', '-100%'] }}
-                transition={{
-                    x: {
-                        duration: 60,
-                        repeat: Infinity,
-                        repeatType: 'loop',
-                        ease: 'linear',
-                    },
-                }}
-            >
+        <div className="overflow-hidden w-full relative" style={{'--duration': '60s'} as React.CSSProperties}>
+             <div className="flex w-max animate-scroll" >
                 {extendedReviews.map((review, i) => (
-                    <Card key={i} className="min-w-[350px] rounded-2xl shadow-xl bg-secondary">
+                    <Card key={i} className="min-w-[300px] sm:min-w-[350px] rounded-2xl shadow-xl bg-secondary mx-3">
                         <CardContent className="p-6">
                             <div className="flex items-center gap-1 mb-3">
                                 {[...Array(review.rating)].map((_, j) => (
@@ -36,7 +25,7 @@ export default function ReviewsCarousel() {
                         </CardContent>
                     </Card>
                 ))}
-            </motion.div>
+            </div>
         </div>
     );
 }

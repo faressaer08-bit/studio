@@ -17,7 +17,7 @@ const Circle = ({ onClick }: { onClick: () => void;}) => {
       transition={{ type: 'spring', stiffness: 400, damping: 17 }}
     >
       <motion.div
-        className="w-[250px] h-[250px] rounded-full bg-gradient-to-br from-primary to-blue-700 flex items-center justify-center shadow-2xl shadow-primary/50 overflow-hidden"
+        className="w-[200px] h-[200px] sm:w-[250px] sm:h-[250px] rounded-full bg-gradient-to-br from-primary to-blue-700 flex items-center justify-center shadow-2xl shadow-primary/50 overflow-hidden"
       >
         <motion.div
           className="text-white w-full h-full flex items-center justify-center relative"
@@ -41,12 +41,12 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="min-h-screen flex flex-col items-center justify-center px-4 py-12 gap-12"
+      className="min-h-screen flex flex-col items-center justify-center px-4 py-12 gap-8 sm:gap-12"
     >
       <motion.h1
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="text-6xl md:text-8xl font-black tracking-wider text-white mb-4 text-center"
+        className="text-5xl md:text-8xl font-black tracking-wider text-white mb-4 text-center"
         style={{ letterSpacing: '0.1em' }}
       >
         NASSERUSDT
@@ -62,22 +62,22 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
           </AlertDescription>
       </Alert>
 
-      <div className="w-full max-w-4xl mt-20 text-center">
-        <h2 className="text-5xl font-bold text-primary mb-8">شاهد كيف يعمل</h2>
-        <div className="rounded-2xl overflow-hidden shadow-2xl border-2 border-primary/20">
+      <div className="w-full max-w-4xl mt-12 sm:mt-20 text-center">
+        <h2 className="text-4xl sm:text-5xl font-bold text-primary mb-8">شاهد كيف يعمل</h2>
+        <div className="rounded-2xl overflow-hidden shadow-2xl border-2 border-primary/20 aspect-video">
              <video 
                 src="https://videos.pexels.com/video-files/3844625/3844625-hd_1920_1080_25fps.mp4" 
                 autoPlay 
                 loop 
                 muted 
                 playsInline 
-                className="w-full h-full"
+                className="w-full h-full object-cover"
             />
         </div>
       </div>
 
-      <div className="w-full max-w-6xl mt-20 overflow-hidden">
-         <h2 className="text-5xl font-bold text-primary text-center mb-12">تقييمات المستخدمين</h2>
+      <div className="w-full max-w-6xl mt-12 sm:mt-20 overflow-hidden">
+         <h2 className="text-4xl sm:text-5xl font-bold text-primary text-center mb-12">تقييمات المستخدمين</h2>
          <ReviewsCarousel />
       </div>
     </motion.div>

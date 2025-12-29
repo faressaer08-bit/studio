@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from 'framer-motion';
@@ -39,7 +40,7 @@ const PlaneAnimation = () => {
         };
 
         const animate = () => {
-            if (!isAnimating) return;
+            if (!isAnimating || !ctx) return;
             
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -52,7 +53,7 @@ const PlaneAnimation = () => {
 
             // Stop condition (example)
             if (mult.current > 5.00) { // Let's make it crash at 5x for demo
-                ctx.font = "bold 48px Arial";
+                ctx.font = "bold 24px sm:text-48px Arial";
                 ctx.fillStyle = "red";
                 ctx.textAlign = "center";
                 ctx.fillText(`CRASHED @ ${mult.current.toFixed(2)}x`, canvas.width / 2, canvas.height / 2);
@@ -66,7 +67,7 @@ const PlaneAnimation = () => {
 
             // Text next to the plane
             ctx.fillStyle = "#ffffff";
-            ctx.font = "bold 18px Arial";
+            ctx.font = "bold 14px sm:text-18px Arial";
             ctx.fillText(mult.current.toFixed(2) + "x", x.current + 12, y.current + 6);
             
             animationFrameId.current = requestAnimationFrame(animate);
@@ -87,7 +88,7 @@ const PlaneAnimation = () => {
         };
     }, []);
 
-    return <canvas ref={canvasRef} className="w-full h-96 bg-secondary/50 rounded-2xl border-2 border-dashed border-primary/30" />;
+    return <canvas ref={canvasRef} className="w-full h-64 md:h-96 bg-secondary/50 rounded-2xl border-2 border-dashed border-primary/30" />;
 };
 
 
@@ -105,9 +106,9 @@ export default function CrashGameView({ onReset, onGameChange }: { onReset: () =
             <main className="flex-1 flex flex-col items-center justify-center p-4">
                 <div className="w-full max-w-4xl">
                     <PlaneAnimation />
-                    <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <Button size="lg" className="h-auto py-6 text-2xl font-bold">بدء</Button>
-                        <Button size="lg" variant="destructive" className="h-auto py-6 text-2xl font-bold">سحب</Button>
+                    <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                        <Button size="lg" className="h-auto py-4 sm:py-6 text-xl sm:text-2xl font-bold">بدء</Button>
+                        <Button size="lg" variant="destructive" className="h-auto py-4 sm:py-6 text-xl sm:text-2xl font-bold">سحب</Button>
                     </div>
                 </div>
             </main>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -39,10 +40,10 @@ export default function MainView({ onAuthComplete }: { onAuthComplete: (data: Au
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="min-h-screen py-20 px-4"
+            className="min-h-screen py-12 sm:py-20 px-4"
         >
-            <section className="max-w-6xl mx-auto mb-20">
-                <h2 className="text-5xl font-bold text-primary text-center mb-12">المميزات</h2>
+            <section className="max-w-6xl mx-auto mb-12 sm:mb-20">
+                <h2 className="text-4xl md:text-5xl font-bold text-primary text-center mb-12">المميزات</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                     {features.map((feature, i) => (
                         <motion.div
@@ -51,25 +52,25 @@ export default function MainView({ onAuthComplete }: { onAuthComplete: (data: Au
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: i * 0.1 }}
                         >
-                            <Card className="rounded-2xl p-8 text-center shadow-xl">
-                                <div className={`w-16 h-16 ${feature.color} rounded-full flex items-center justify-center mx-auto mb-4`}>
-                                    <feature.icon className="w-8 h-8 text-white" />
+                            <Card className="rounded-2xl p-6 sm:p-8 text-center shadow-xl">
+                                <div className={`w-12 h-12 sm:w-16 sm:h-16 ${feature.color} rounded-full flex items-center justify-center mx-auto mb-4`}>
+                                    <feature.icon className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
                                 </div>
-                                <h3 className="text-xl font-bold text-white">{feature.title}</h3>
+                                <h3 className="text-lg sm:text-xl font-bold text-white">{feature.title}</h3>
                             </Card>
                         </motion.div>
                     ))}
                 </div>
             </section>
 
-            <section className="mb-20 overflow-hidden">
-                <h2 className="text-5xl font-bold text-primary text-center mb-12">تقييمات المستخدمين</h2>
+            <section className="mb-12 sm:mb-20 overflow-hidden">
+                <h2 className="text-4xl md:text-5xl font-bold text-primary text-center mb-12">تقييمات المستخدمين</h2>
                 <ReviewsCarousel />
             </section>
 
             <section className="max-w-md mx-auto">
                 <Card className="rounded-3xl shadow-2xl">
-                    <CardContent className="p-8">
+                    <CardContent className="p-6 sm:p-8">
                         <div className="flex gap-4 mb-8">
                             <Button
                                 onClick={() => setAuthMode('login')}
@@ -118,7 +119,7 @@ export default function MainView({ onAuthComplete }: { onAuthComplete: (data: Au
                                         type="text"
                                         value={casinoId}
                                         onChange={(e) => setCasinoId(e.target.value)}
-                                        className="w-full pr-12 pl-4 py-3 h-auto border-2 border-gray-200 rounded-xl focus:border-primary"
+                                        className="w-full pr-12 pl-4 py-3 h-auto border-2 rounded-xl focus:border-primary"
                                         placeholder="أدخل معرف الكازينو"
                                     />
                                 </div>
@@ -132,7 +133,7 @@ export default function MainView({ onAuthComplete }: { onAuthComplete: (data: Au
                                         type="password"
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
-                                        className="w-full pr-12 pl-4 py-3 h-auto border-2 border-gray-200 rounded-xl focus:border-primary"
+                                        className="w-full pr-12 pl-4 py-3 h-auto border-2 rounded-xl focus:border-primary"
                                         placeholder="أدخل كلمة المرور"
                                     />
                                 </div>
