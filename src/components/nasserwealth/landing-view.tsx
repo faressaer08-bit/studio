@@ -62,6 +62,20 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
           </AlertDescription>
       </Alert>
 
+      <div className="w-full max-w-4xl mt-20 text-center">
+        <h2 className="text-5xl font-bold text-primary mb-8">شاهد كيف يعمل</h2>
+        <div className="rounded-2xl overflow-hidden shadow-2xl border-2 border-primary/20">
+             <video 
+                src="https://videos.pexels.com/video-files/3209828/3209828-hd_1280_720_25fps.mp4" 
+                autoPlay 
+                loop 
+                muted 
+                playsInline 
+                className="w-full h-full"
+            />
+        </div>
+      </div>
+
       <div className="w-full max-w-6xl mt-20 overflow-hidden">
          <h2 className="text-5xl font-bold text-primary text-center mb-12">تقييمات المستخدمين</h2>
          <ReviewsCarousel />
