@@ -2,31 +2,19 @@
 "use client";
 
 import { motion } from 'framer-motion';
-import { Loader, Phone, Instagram, ArrowRight } from 'lucide-react';
+import { Loader, Phone, Instagram } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 
 export default function ConfirmationView({ onComplete }: { onComplete: () => void }) {
-    const [timeLeft, setTimeLeft] = useState(10 * 60); // 10 minutes in seconds
-    const [isComplete, setIsComplete] = useState(false);
-
     useEffect(() => {
-        if (timeLeft === 0) {
-            setIsComplete(true);
+        const timer = setTimeout(() => {
             onComplete();
-            return;
-        }
+        }, 3000); // Wait 3 seconds before completing
 
-        const timer = setInterval(() => {
-            setTimeLeft(prevTime => prevTime - 1);
-        }, 1000);
-
-        return () => clearInterval(timer);
-    }, [timeLeft, onComplete]);
-
-    const minutes = Math.floor(timeLeft / 60);
-    const seconds = timeLeft % 60;
+        return () => clearTimeout(timer);
+    }, [onComplete]);
 
     return (
         <motion.div
@@ -47,25 +35,9 @@ export default function ConfirmationView({ onComplete }: { onComplete: () => voi
 
                 <h2 className="text-3xl sm:text-5xl font-bold text-white mb-6">جاري تأكيد الدفع...</h2>
 
-                <p className="text-base sm:text-lg text-gray-300 mb-6 max-w-md mx-auto">
+                <p className="text-base sm:text-lg text-gray-300 mb-10 max-w-md mx-auto">
                     سيتم مراجعة طلبك والتحقق من عملية الدفع. سيتم تفعيل حسابك قريباً.
                 </p>
-                
-                <div className="text-4xl sm:text-6xl font-bold text-primary font-mono mb-10">
-                    {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
-                </div>
-
-
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: isComplete ? 1 : 0, y: isComplete ? 0 : 20 }}
-                    transition={{ delay: isComplete ? 0 : 1 }}
-                >
-                     <Button onClick={onComplete} disabled={!isComplete} className="py-3 sm:py-4 h-auto rounded-xl font-bold text-base sm:text-lg shadow-lg">
-                        بدء اللعب <ArrowRight />
-                    </Button>
-                </motion.div>
-
 
                 <div className="bg-background/50 rounded-2xl p-4 sm:p-8 border border-border mt-10">
                     <h3 className="text-xl sm:text-2xl font-bold text-primary mb-6">هل تواجه مشكلة؟</h3>

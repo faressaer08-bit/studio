@@ -1,9 +1,9 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Shield, Zap, TrendingUp, Lock, ArrowRight, Check } from 'lucide-react';
+import { Shield, Zap, TrendingUp, Lock, ArrowRight, Check, Users } from 'lucide-react';
 import ReviewsCarousel from './reviews-carousel';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -16,6 +16,34 @@ const features = [
     { icon: Zap, title: 'نتائج سريعة', color: 'bg-blue-700' }
 ];
 
+const SpotsLeftCounter = () => {
+    const [spots, setSpots] = useState(800);
+
+    useEffect(() => {
+        if (spots <= 0) return;
+
+        const interval = setInterval(() => {
+            setSpots(prevSpots => {
+                const newSpots = prevSpots - Math.floor(Math.random() * 3 + 1);
+                return newSpots > 0 ? newSpots : 0;
+            });
+        }, Math.random() * 2000 + 1000); // Update every 1-3 seconds
+
+        return () => clearInterval(interval);
+    }, [spots]);
+
+    return (
+        <div className="mb-6 bg-red-500/10 border border-red-500/50 text-red-400 rounded-xl p-3 text-center">
+            <div className="flex items-center justify-center gap-2">
+                <Users className="w-5 h-5" />
+                <span className="font-bold text-lg">
+                    {spots > 0 ? `${spots} مكان متبقي فقط!` : "انتهت الأماكن!"}
+                </span>
+            </div>
+        </div>
+    );
+};
+
 export default function MainView({ onAuthComplete }: { onAuthComplete: (data: AuthData) => void }) {
     const [authMode, setAuthMode] = useState<'login' | 'signup'>('login');
     const [selectedCasino, setSelectedCasino] = useState<Casino>('');
@@ -24,8 +52,6 @@ export default function MainView({ onAuthComplete }: { onAuthComplete: (data: Au
 
     const handleContinueToGame = () => {
         if (authMode === 'login' && casinoId && password) {
-            // For login, we assume a casino but don't require selection here.
-            // You might want to pass a default or handle this differently.
             onAuthComplete({ casino: selectedCasino || '1xBet', casinoId, password });
         } else if (authMode === 'signup' && casinoId && password && selectedCasino) {
             onAuthComplete({ casino: selectedCasino, casinoId, password });
@@ -71,6 +97,7 @@ export default function MainView({ onAuthComplete }: { onAuthComplete: (data: Au
             <section className="max-w-md mx-auto">
                 <Card className="rounded-3xl shadow-2xl">
                     <CardContent className="p-6 sm:p-8">
+                        <SpotsLeftCounter />
                         <div className="flex gap-4 mb-8">
                             <Button
                                 onClick={() => setAuthMode('login')}
