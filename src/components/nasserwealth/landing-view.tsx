@@ -4,6 +4,8 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import ReviewsCarousel from './reviews-carousel';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { AlertTriangle } from 'lucide-react';
 
 const Circle = ({ onClick }: { onClick: () => void;}) => {
   return (
@@ -51,6 +53,14 @@ export default function LandingView({ onComplete }: { onComplete: () => void }) 
       </motion.h1>
       
       <Circle onClick={handleCircleClick} />
+
+      <Alert variant="destructive" className="max-w-2xl bg-destructive/10 border-destructive/50 text-destructive-foreground">
+          <AlertTriangle className="h-5 w-5 !text-destructive" />
+          <AlertTitle className="font-bold text-lg">تحذير هام</AlertTitle>
+          <AlertDescription>
+              لا ترسل هذا التطبيق إلى أي شخص آخر، فقد يتوقف عن العمل لجميع المستخدمين إذا قمت بذلك.
+          </AlertDescription>
+      </Alert>
 
       <div className="w-full max-w-6xl mt-20 overflow-hidden">
          <h2 className="text-5xl font-bold text-primary text-center mb-12">تقييمات المستخدمين</h2>
